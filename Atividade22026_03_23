@@ -1,0 +1,75 @@
+PROFESSOR: André F. dos Santos.
+Nome do aluno: Matheus Ericson Martins Silva
+Data: 23/03/2026
+
+Atividade 2
+
+A) 
+1) Algoritmo do Círculo do Ponto Médio (Bresenham): É a técnica mais comum e eficiente. 
+Baseia-se no cálculo do ponto médio entre dois pixels possíveis para decidir qual está mais próximo 
+da trajetória real da circunferência, utilizando apenas aritmética de inteiros (somas e subtrações), o que o torna rápido.
+
+2) Coordenadas Polares: Os algoritmos e fórmulas para lidar com coordenadas polares no plano bidimensional baseiam-se na 
+conversão entre a representação polar (r,0) e a cartesiana (x,y).
+
+B)
+  1) Algoritmo do Círculo do Ponto Médio
+
+  • Como o algoritmo decide qual pixel deve ser pintado na grade.
+      Avalia incrementalmente umafunção que classifica o ponto médio entre um pixel e outro com
+      relação a uma função implícita.
+      Apenas um octante precisa ser avaliado, os demais são simétricos.
+      Para cada pixel computado, oito são pintados
+      Outras cônicas podem também ser rasterizadas de forma semelhante.
+
+  • Qual a principal vantagem desses algoritmos 
+
+    Eficiência Computacional: O algoritmo é rápido porque utiliza apenas aritmética de inteiros (somas, subtrações e deslocamentos de bits) 
+    para calcular a posição dos pixels, evitando operações caras de ponto flutuante como raízes quadradas ou funções trigonométricas de seno e cosseno.
+  
+    Utilização da Simetria: Ele calcula os pixels de apenas um octante (1/8) do círculo e, em seguida, utiliza a simetria de 8 vias para refletir 
+    esses pontos nos outros sete octantes, reduzindo significativamente o processamento necessário.
+
+    Precisão na Escolha dos Pixels: O algoritmo determina qual pixel (entre dois candidatos) está mais próximo do caminho ideal da circunferência, 
+    verificando o sinal de uma função de decisão no "ponto médio" entre eles.
+
+    Base Incremental: A decisão sobre o próximo pixel é baseada na decisão anterior, o que permite que o algoritmo atualize a posição do pixel atual de forma iterativa.
+
+    Resultados Suaves: Produz círculos com boa qualidade visual, minimizando o efeito de "escada" (aliasing) característico de gráficos rasterizados. 
+        
+
+2)  Coordenadas Polares
+
+  • Como o algoritmo decide qual pixel deve ser pintado na grade.
+
+    Para grafica-la:
+    Para cada valor do angulo
+    
+     Computamos x e y 
+    
+    Equação usando coordenadas
+    polares:
+    x = r . cos θ
+    y = r . sin θ
+    ambos para centro (0,0)
+    Considerando outro centro: xc,yc
+    x = xc + r . cos θ
+    y = yc + r . sin θ
+  
+    varie θ com steps de ∆θ:
+     x = xc + r . cos θ
+     y = yc + r . sin θ
+     putPixel(x,y)
+    
+    Quanto menor for ∆θ menores são
+    os GAPS gerados no desenho e
+    mais perfeita será a circunferência
+    gerada, por outro lado mais tempo
+    se leva para gerá-la.
+    Para diminuir o tempo use simetria
+    se θ > 450
+
+  • Qual a principal vantagem desses algoritmos 
+  
+    Suas principais vantagens incluem a simplificação de equações para movimentos rotacionais, 
+    facilidade no cálculo de integrais duplas com simetria radial e manipulação eficiente de números complexos
